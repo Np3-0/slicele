@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+    --color-floral: #fffcf2;
+    --color-silver: #ccc5b9;
+    --color-charcoal: #403d39;
+    --color-carbon: #252422;
+    --color-paprika: #eb5e28;
+}
+
+.climate-crisis-date {
+        font-family: "Climate Crisis", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        font-variation-settings:
+            "YEAR" 2005 ;
+}
+
+body {
+    font-family: "Climate Crisis", sans-serif;
+}
