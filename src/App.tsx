@@ -1,7 +1,9 @@
-import { BrowserRouter, Routes, Route } from "react-router"
-import "./index.css"
-import Mainpage from "./components/Mainpage.tsx"
-import Rules from "./components/Rules.tsx"
+import { BrowserRouter, Routes, Route } from "react-router";
+import "./index.css";
+import Mainpage from "./components/pages/Mainpage.tsx";
+import Rules from "./components/pages/Rules.tsx";
+import Login from "./components/pages/Login.tsx";
+import Dashboard from "./components/pages/Dashboard.tsx";
 
 
 export default function App() {
@@ -10,6 +12,8 @@ export default function App() {
         <Routes>
             <Route path="/" element={<Mainpage/>}/>
             <Route path="/rules" element={<Rules/>}/>
+            <Route path="/login" element={<Login/>}/>
+            <Route path="/dashboard" element={<Dashboard/>}/>
         </Routes>
     </BrowserRouter>
   )
