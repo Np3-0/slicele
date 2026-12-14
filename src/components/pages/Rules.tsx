@@ -7,7 +7,7 @@ export default function Rules() {
         <Background>
             <>
                 <h1 className="text-paprika climate-crisis-date text-4xl text-center pt-24">Rules</h1>
-                    <div className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto  mt-12 rounded-lg p-6">
+                    <div className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6">
                         <h1 className="text-2xl text-paprika text-center">How it Works:</h1>
                         <ol className="text-silver text-lg mt-4 ml-8 list-decimal list-inside tracking-wider">
                             <li className="mb-6">Firstly, no using generative AI. I love claude and all of them as much as the next guy, but this is supposed to show your skills at CAD.</li>

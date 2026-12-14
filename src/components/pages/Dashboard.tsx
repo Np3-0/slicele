@@ -1,9 +1,59 @@
 import Background from "../Background";
+import { getTimeUntilMidnight, formatTime } from "../../utils/getTimeUntilMidnight";
+import { checkUserStatus } from "../../utils/checkUserStatus";
+import { useEffect, useState } from "react";
+import { supabase } from "../../lib/supabase";
+import type { User } from "@supabase/supabase-js";
+import Navbar from "../Navbar";
 
 export default function Dashboard() {
+    const [user, setUser] = useState<User | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    // auth check
+    useEffect(() => {
+        const checkUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            setUser(user);
+            setIsLoading(false);
+        };
+
+        checkUser();
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            setUser(session?.user ?? null);
+            setIsLoading(false);
+        });
+
+        return () => subscription.unsubscribe();
+    }, []);
+
+    useEffect(() => {
+        if (user) checkUserStatus(user);
+    }, [user]);
+
+    //updating time
+    const [msLeft, setMsLeft] = useState(getTimeUntilMidnight);
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setMsLeft(getTimeUntilMidnight(),);
+        }, 1000);
+        return () => clearInterval(interval);
+    }, []);
+
+    if (isLoading) return <p className="text-2xl text-center text-paprika">Loading...</p>;
+
     return (
         <Background>
-            <h1 className="text-paprika climate-crisis-date text-4xl text-center pt-24">The dashboard shall be here!</h1>
+            <>
+                <Navbar user={user} />
+                <h1 className="text-paprika  text-4xl text-center pt-24">Dashboard</h1>
+                <div className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6 flex flex-col justify-center gap-4">
+                    <h1 className="text-paprika text-2xl text-center">Today's Prompt:</h1>
+                    <p className="text-silver text-center text-xl">A prompt will go here once theyre in the db.</p>
+                    <p className="text-silver text-center text-2xl">Time left: <span className="text-paprika">{formatTime(msLeft)}</span></p>
+                </div>
+            </>
         </Background>
     );
 }

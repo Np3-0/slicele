@@ -43,7 +43,7 @@ export default function Login() {
         });
 
         const {
-            data: {subscription },
+            data: { subscription },
         } = supabase.auth.onAuthStateChange(() => {
             supabase.auth.getClaims().then(({ data }) => {
                 setClaims(data?.claims ?? null);

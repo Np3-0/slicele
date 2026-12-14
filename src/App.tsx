@@ -4,6 +4,7 @@ import Mainpage from "./components/pages/Mainpage.tsx";
 import Rules from "./components/pages/Rules.tsx";
 import Login from "./components/pages/Login.tsx";
 import Dashboard from "./components/pages/Dashboard.tsx";
+import CompleteProfile from "./components/pages/CompleteProfile.tsx";
 
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
             <Route path="/rules" element={<Rules/>}/>
             <Route path="/login" element={<Login/>}/>
             <Route path="/dashboard" element={<Dashboard/>}/>
+            <Route path="/complete-profile" element={<CompleteProfile/>}/>
         </Routes>
     </BrowserRouter>
   )
