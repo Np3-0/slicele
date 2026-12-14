@@ -12,9 +12,11 @@ export const checkUserStatus = async (user: User) => {
 
     if (error) {
         console.log("Database error: " + error.message);
+        return "error";
     } else if (data) {
         console.log("this db exists, do something with it.");
+        return "there";
     } else {
-        window.location.href = "/complete-profile";
+        return "missing";
     }
 }

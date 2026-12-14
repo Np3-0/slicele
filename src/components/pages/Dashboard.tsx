@@ -2,6 +2,7 @@ import Background from "../Background";
 import { getTimeUntilMidnight, formatTime } from "../../utils/getTimeUntilMidnight";
 import { checkUserStatus } from "../../utils/checkUserStatus";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { supabase } from "../../lib/supabase";
 import type { User } from "@supabase/supabase-js";
 import Navbar from "../Navbar";
@@ -9,6 +10,7 @@ import Navbar from "../Navbar";
 export default function Dashboard() {
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const navigate = useNavigate();
 
     // auth check
     useEffect(() => {
@@ -28,8 +30,25 @@ export default function Dashboard() {
         return () => subscription.unsubscribe();
     }, []);
 
+    // checks if db for user exists
     useEffect(() => {
-        if (user) checkUserStatus(user);
+        if (!user) return;
+        let isCancel = false;
+
+        const checkStatus = async () => {  
+            const status = await checkUserStatus(user);
+            if (isCancel) return;
+
+            if (status == "missing") {
+                navigate("/complete-profile");
+            } else if (status == "error") {
+                alert("An error occurred. Please try again later.");
+            } else {
+                console.log("All good!");
+            }
+        }
+        checkStatus();
+        return () => { isCancel = true; };
     }, [user]);
 
     //updating time

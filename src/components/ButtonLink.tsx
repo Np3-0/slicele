@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router"
 
 interface ButtonLinkProps {
-    text: string,
-    onClick: string,
-    className?: string
+    text: string;
+    onClick: string;
+    className?: string;
 }
 
 export default function ButtonLink({ text, onClick, className } : ButtonLinkProps) {
