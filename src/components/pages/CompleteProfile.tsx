@@ -44,7 +44,7 @@ export default function CompleteProfile() {
             const status = await checkUserStatus(user);
             if (isCancel) return;
 
-            if (status === "there") {
+            if (typeof(status) == "object") {
                 navigate("/dashboard");
             } else if (status === "error") {
                 alert("An error occurred. Please try again later.");
@@ -76,7 +76,6 @@ export default function CompleteProfile() {
     }
 
     const handleFormUpdate = (e: React.ChangeEvent<HTMLInputElement>) => {
-        console.log("fired", e.target.name, e.target.value);
         const { name, value } = e.target;
         setFormData((data) => ({
             ...data,

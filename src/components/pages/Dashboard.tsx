@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { supabase } from "../../lib/supabase";
 import type { User } from "@supabase/supabase-js";
+import type UserData from "../../types/UserData";
 import Navbar from "../Navbar";
 
 export default function Dashboard() {
     const [user, setUser] = useState<User | null>(null);
+    const [userData, setUserData] = useState<UserData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const navigate = useNavigate();
 
@@ -44,7 +46,8 @@ export default function Dashboard() {
             } else if (status == "error") {
                 alert("An error occurred. Please try again later.");
             } else {
-                console.log("All good!");
+                setUserData(status);
+                console.log(userData);
             }
         }
         checkStatus();
@@ -60,18 +63,20 @@ export default function Dashboard() {
         return () => clearInterval(interval);
     }, []);
 
-    if (isLoading) return <p className="text-2xl text-center text-paprika">Loading...</p>;
+    if (isLoading || !userData) return <p className="text-2xl text-center text-paprika">Loading...</p>;
 
     return (
         <Background>
             <>
-                <Navbar user={user} />
-                <h1 className="text-paprika  text-4xl text-center pt-24">Dashboard</h1>
+                <Navbar img={userData.img} />
+                <h1 className="text-paprika text-4xl text-center pt-24 lg:pt-36">Dashboard</h1>
                 <div className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6 flex flex-col justify-center gap-4">
                     <h1 className="text-paprika text-2xl text-center">Today's Prompt:</h1>
                     <p className="text-silver text-center text-xl">A prompt will go here once theyre in the db.</p>
                     <p className="text-silver text-center text-2xl">Time left: <span className="text-paprika">{formatTime(msLeft)}</span></p>
                 </div>
+
+                <h1 className="text-paprika text-2xl text-center pt-24">Today's Submissions</h1>
             </>
         </Background>
     );

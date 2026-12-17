@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import "./index.css";
 import Mainpage from "./components/pages/Mainpage.tsx";
 import Rules from "./components/pages/Rules.tsx";
 import Login from "./components/pages/Login.tsx";
 import Dashboard from "./components/pages/Dashboard.tsx";
 import CompleteProfile from "./components/pages/CompleteProfile.tsx";
-
+import Profile from "./components/pages/Profile.tsx";
+import "./index.css";
 
 export default function App() {
   return (
@@ -16,6 +16,7 @@ export default function App() {
             <Route path="/login" element={<Login/>}/>
             <Route path="/dashboard" element={<Dashboard/>}/>
             <Route path="/complete-profile" element={<CompleteProfile/>}/>
+            <Route path="/profile" element={<Profile/>}/>
         </Routes>
     </BrowserRouter>
   )

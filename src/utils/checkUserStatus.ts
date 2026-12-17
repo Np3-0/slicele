@@ -14,8 +14,7 @@ export const checkUserStatus = async (user: User) => {
         console.log("Database error: " + error.message);
         return "error";
     } else if (data) {
-        console.log("this db exists, do something with it.");
-        return "there";
+        return data;
     } else {
         return "missing";
     }
