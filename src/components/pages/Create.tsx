@@ -8,6 +8,9 @@ import Background from "../Background";
 import Navbar from "../Navbar";
 import InputGroup from "../InputGroup";
 import DocPlusSVG from "../../assets/DocPlusSVG";
+import { checkIfUserUploaded } from "../../utils/checkIfUserUploaded";
+import { uploadPhotoToSupabase } from "../../utils/uploadPhotoToSupabase";
+import { uploadObjToSupabase } from "../../utils/uploadObjToSupabase";
 
 export default function Create() {
 
@@ -83,6 +86,51 @@ export default function Create() {
         }));
     }
 
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!formData.img || !(formData.img instanceof File) || !userData) return;
+
+        // checks to make sure data is correct.
+        if (formData.img.size >= 512000) {
+            alert("Image is bigger than the maximum allowed size");
+            return;
+        } else if (!formData.link.startsWith("https://cad.onshape.com/documents/")) {
+            alert("Your link is not in the correct form. Please follow the form in the link input.");
+            return;
+        }
+
+        // check whether the user already uploaded today.
+        const alreadyExists = await checkIfUserUploaded("posts", userData?.user_id);
+        if (alreadyExists) {
+            alert("You have already uploaded your submission today!");
+            return;
+        }
+
+        // upload the photo online!
+        const today = new Date().toISOString().slice(0, 10);
+        const path = `${today}/${userData.user_id}.${formData.img.name.split('.').pop()}`;
+        const imageRes = await uploadPhotoToSupabase("cad-photos", path, formData.img);
+        if (imageRes != "success") {
+            alert("An error occurred. Try again later.");
+            return;
+        }
+
+        const payload = {
+            ...formData,
+            img: `${import.meta.env.VITE_STORAGE_URL}cad-photos/${path}`,
+            user_id: userData.user_id,
+            votes: 0,
+            day: today,
+        }
+        
+        const res = await uploadObjToSupabase("posts", payload);
+        if (res == "success") {
+            alert("Data uploaded!");
+            navigate("/dashboard");
+            return;
+        }
+        alert("An error occurred.");
+    }
 
     if (isLoading || !userData) return <p className="text-2xl text-center text-paprika">Loading...</p>;
 
@@ -91,7 +139,7 @@ export default function Create() {
             <>
                 <Navbar img={userData.img}/>
                 <h1 className="text-paprika text-4xl text-center pt-24 lg:pt-36">Create</h1>
-                <form className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6 flex flex-col justify-center gap-4">
+                <form className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6 flex flex-col justify-center gap-4" onSubmit={(e) => handleSubmit(e)}>
                     <InputGroup 
                         type="text"
                         name="title"
@@ -120,7 +168,7 @@ export default function Create() {
                             </div>
                         </label>
                     </div>
-                    <p className="text-silver mb-5">{formData.img instanceof File ? formData.img.name : "No file selected. Only images supported."}</p>
+                    <p className="text-silver mb-5">{formData.img instanceof File ? formData.img.name : "No file selected. Only images supported. Max file size 512kb."}</p>
                     
                     <InputGroup 
                         type="url"

@@ -1,9 +1,12 @@
-export const getTimeUntilMidnight = () => {
+export const getTimeUntilSwitch = () => {
     const now = new Date();
-    const nextDay = new Date(now);
-    nextDay.setHours(24, 0, 0, 0);
+    const nextDay = Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate() + 1
+    );
 
-    return Math.max(0, nextDay.getTime() - now.getTime());
+    return Math.max(0, nextDay - now.getTime());
 }
 
 export const formatTime = (time: number) => {

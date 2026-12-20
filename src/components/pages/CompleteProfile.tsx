@@ -68,7 +68,7 @@ export default function CompleteProfile() {
         const rand = Math.floor(Math.random() * (32)) + 1 //get random profile pic
         const payload = {
             ...formData,
-            img: import.meta.env.VITE_PROFILE_STORAGE_URL + `${rand}.png`
+            img: import.meta.env.VITE_STORAGE_URL + `profile_photos/${rand}.png`
         };
 
         const res = await uploadObjToSupabase("users", payload);

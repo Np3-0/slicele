@@ -1,12 +1,12 @@
-import Background from "../Background";
-import { getTimeUntilMidnight, formatTime } from "../../utils/getTimeUntilMidnight";
-import { checkUserStatus } from "../../utils/checkUserStatus";
+import Background from "../Background.tsx";
+import { getTimeUntilSwitch, formatTime } from "../../utils/getTimeUntilSwitch.ts";
+import { checkUserStatus } from "../../utils/checkUserStatus.ts";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { supabase } from "../../lib/supabase";
 import type { User } from "@supabase/supabase-js";
-import type UserData from "../../types/UserData";
-import Navbar from "../Navbar";
+import type UserData from "../../types/UserData.ts";
+import Navbar from "../Navbar.tsx";
 
 export default function Dashboard() {
     const [user, setUser] = useState<User | null>(null);
@@ -55,10 +55,10 @@ export default function Dashboard() {
     }, [user]);
 
     //updating time
-    const [msLeft, setMsLeft] = useState(getTimeUntilMidnight);
+    const [msLeft, setMsLeft] = useState(getTimeUntilSwitch);
     useEffect(() => {
         const interval = setInterval(() => {
-            setMsLeft(getTimeUntilMidnight(),);
+            setMsLeft(getTimeUntilSwitch(),);
         }, 1000);
         return () => clearInterval(interval);
     }, []);
