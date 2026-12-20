@@ -66,13 +66,17 @@ export default function CompleteProfile() {
         e.preventDefault();
         if (!user) return;
         const rand = Math.floor(Math.random() * (32)) + 1 //get random profile pic
-        setFormData((data) => ({
-            ...data,
+        const payload = {
+            ...formData,
             img: import.meta.env.VITE_PROFILE_STORAGE_URL + `${rand}.png`
-        }));
+        };
 
-        const res = await uploadObjToSupabase("users", formData);
+        const res = await uploadObjToSupabase("users", payload);
         if (res == "success") navigate("/dashboard");
+        else {
+            alert("An error occurred. Please try again later.");
+            navigate(0);
+        }
     }
 
     const handleFormUpdate = (e: React.ChangeEvent<HTMLInputElement>) => {

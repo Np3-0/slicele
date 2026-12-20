@@ -77,6 +77,7 @@ export default function Dashboard() {
                 </div>
 
                 <h1 className="text-paprika text-2xl text-center pt-24">Today's Submissions</h1>
+                                
             </>
         </Background>
     );

@@ -8,6 +8,7 @@ import Background from "../Background";
 import Navbar from "../Navbar";
 import InputGroup from "../InputGroup";
 import { updateDataOnSupabase } from "../../utils/updateDataOnSupabase";
+import { logout } from "../../utils/logout";
 
 export default function Profile() {
     const [user, setUser] = useState<User | null>(null);
@@ -94,13 +95,29 @@ export default function Profile() {
         }));
     }
 
+    const handleLogout = async () => {
+        const res = await logout();
+        if (res == "logout") {
+            alert("Logged out!")
+            navigate("/");
+        } else {
+            alert("An error occurred. Please try again.")
+        }
+    }
+
     if (isLoading || !userData) return <p className="text-2xl text-center text-paprika">Loading...</p>;
 
     return (
         <Background>
             <>
                 <Navbar img={userData.img} />
-                <h1 className="text-paprika text-4xl text-center pt-24 lg:pt-36">Profile</h1>
+                <h1 className="text-paprika text-4xl text-center pt-24">Profile</h1>
+
+                <h1 className="text-paprika text-2xl text-center pt-24">Your Submissions</h1>
+                {/*ADD SUBMISSIONS ONCE YOU CREATE SOME TEMPLATES */}
+
+                {/* Profile Info */}
+                <h1 className="text-paprika text-2xl text-center pt-24">Profile Info</h1>
                 <div className="flex flex-col lg:flex-row pt-12 justify-center gap-x-24 gap-y-12 mx-48">
                     <img className="xl:flex-1" src={userData.img} />
                     <form className="bg-charcoal rounded-lg px-18 py-6 flex flex-col gap-y-3 xl:flex-2 min-w-1/2" onSubmit={(e) => handleSubmit(e)}>
@@ -130,6 +147,15 @@ export default function Profile() {
                         </button>
                     </form>
                 </div>
+                <div className="flex flex-col lg:flex-row mt-24 pb-8 justify-center gap-x-12">
+                        <button
+                            disabled={isLoading}
+                            className="bg-paprika text-floral px-12 py-6 rounded-lg mt-3 block text-2xl cursor-pointer hover:scale-[1.05] transition-transform"
+                            onClick={() => handleLogout()}
+                        >
+                            {isLoading ? "Loading" : "Log out"}
+                        </button>
+                    </div>
             </>
         </Background>
     );

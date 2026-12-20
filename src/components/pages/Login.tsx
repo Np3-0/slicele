@@ -74,11 +74,6 @@ export default function Login() {
         setIsLoading(false);
     }
 
-    const handleLogout = async () => {
-        await supabase.auth.signOut();
-        setClaims(null);
-    }
-
     return (
         <Background>
             <>

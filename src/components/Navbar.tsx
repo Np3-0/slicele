@@ -42,13 +42,28 @@ export default function Navbar({ img }: NavbarProps) {
                 >
                     <ul className="text-lg flex flex-col p-4 md:p-0 mt-4 rounded-base md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
                         <li>
-                            <a href="/dashboard" className={`block py-2 px-3 text-floral rounded md:p-0 ${location.pathname == "/dashboard" ? "underline decoration-4" : ""}`}>Dashboard</a>
+                            <a 
+                                href="/dashboard" 
+                                className={`block py-2 px-3 text-floral rounded md:p-0 hover:scale-[1.05] transition-transform ${location.pathname == "/dashboard" ? "underline decoration-4" : ""}`}
+                            >
+                                Dashboard
+                            </a>
                         </li>
                         <li>
-                            <a href="/create" className={`block py-2 px-3 text-floral rounded md:p-0 ${location.pathname == "/create" ? "underline decoration-4" : ""}`}>Create</a>
+                            <a 
+                                href="/create" 
+                                className={`block py-2 px-3 text-floral rounded md:p-0 hover:scale-[1.05] transition-transform  ${location.pathname == "/create" ? "underline decoration-4" : ""}`}
+                            >
+                                Create
+                            </a>
                         </li>
                         <li>
-                            <a href="/archive" className={`block py-2 px-3 text-floral rounded md:p-0 ${location.pathname == "/archive" ? "underline decoration-4" : ""}`}>Archive</a>
+                            <a 
+                                href="/archive" 
+                                className={`block py-2 px-3 text-floral rounded md:p-0 hover:scale-[1.05] transition-transform  ${location.pathname == "/archive" ? "underline decoration-4" : ""}`}
+                            >
+                                Archive
+                            </a>
                         </li>
                     </ul>
                 </div>
