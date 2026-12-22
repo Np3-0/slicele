@@ -1,5 +1,4 @@
 import Background from "../Background.tsx";
-import { getTimeUntilSwitch, formatTime } from "../../utils/getTimeUntilSwitch.ts";
 import { checkUserStatus } from "../../utils/checkUserStatus.ts";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
@@ -11,6 +10,7 @@ import Navbar from "../Navbar.tsx";
 import { getPosts } from "../../utils/getPosts.ts";
 import Countdown from "../Countdown.tsx";
 import Post from "../Post.tsx";
+import { updatePostVotes } from "../../utils/updatePostVotes.ts";
 
 export default function Dashboard() {
     const [user, setUser] = useState<User | null>(null);
@@ -98,9 +98,11 @@ export default function Dashboard() {
                 ) : posts.length == 0 ?(
                     <p className="text-center text-floral text-xl mt-6">There are no posts for today. Why not add one?</p>
                 ) : (
-                    posts.map((post) => (
-                        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4 mx-12"><Post post={post}/></div>
-                    ))
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4 mx-12">
+                    {posts.map((post) => (
+                        <Post key={post.id} post={post} onClick={(e) => updatePostVotes(post, userData.user_id, e)}/>
+                    ))}
+                    </div>
                 )}
 
             </>

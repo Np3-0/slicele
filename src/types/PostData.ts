@@ -7,4 +7,5 @@ export default interface PostData {
     votes: number;
     day: Date;
     user_id: string;
+    voters: Array<string>
 }
