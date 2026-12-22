@@ -95,12 +95,18 @@ export default function Dashboard() {
                 <h1 className="text-paprika text-4xl text-center pt-24 mb-12">Today's Submissions</h1>
                 {posts == null ? (
                     <p className="text-center text-floral text-xl mt-6">Loading...</p>
-                ) : posts.length == 0 ?(
+                ) : posts.length == 0 ? (
                     <p className="text-center text-floral text-xl mt-6">There are no posts for today. Why not add one?</p>
                 ) : (
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4 mx-12">
                     {posts.map((post) => (
-                        <Post key={post.id} post={post} onClick={(e) => updatePostVotes(post, userData.user_id, e)}/>
+                        <Post key={post.id} post={post} onClick={ async (e) => {
+                            const res = await updatePostVotes(post, userData.user_id, e);
+                            if (res) {
+                                setPosts(posts => posts?.map(p => p.id === res.id ? res : p) ?? null)
+                            }
+                            }}
+                        />
                     ))}
                     </div>
                 )}
