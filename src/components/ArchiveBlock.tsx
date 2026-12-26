@@ -3,6 +3,7 @@ import ChevronUpSVG from "../assets/ChevronUpSVG";
 import ChevronDownSVG from "../assets/ChevronDownSVG";
 import type PostData from "../types/PostData";
 import { getPosts } from "../utils/getPosts";
+import { getMostVotes } from "../utils/getMostVotes";
 import Post from "./Post";
 
 interface ArchiveBlockProps {
@@ -12,9 +13,10 @@ interface ArchiveBlockProps {
 export default function ArchiveBlock({ date }: ArchiveBlockProps) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [posts, setPosts] = useState<PostData[] | null>(null);
+    const [bestPosts, setBestPosts] = useState<PostData[] | null>(null);
 
     const handleBlockClick = async () => {
-        setIsOpen(!isOpen); 
+        setIsOpen(!isOpen);
 
         if (isOpen || posts) return; // dont call the db when not needed.
 
@@ -24,6 +26,13 @@ export default function ArchiveBlock({ date }: ArchiveBlockProps) {
             alert("An error occurred. Please try again later.");
             return;
         }
+
+        const best = await getMostVotes("posts", "votes");
+        if (best == "error" || best == "topError") {
+            alert("An error occurred.");
+            return;
+        }
+        setBestPosts(best);
 
         setPosts(res);
     };
@@ -39,14 +48,14 @@ export default function ArchiveBlock({ date }: ArchiveBlockProps) {
             </div>
 
             {isOpen && (
-                posts === null ? (
+                posts === null || bestPosts == null ? (
                     <p className="text-center text-floral text-xl pb-6">Loading...</p>
                 ) : posts.length === 0 ? (
                     <p className="text-center text-floral text-xl pb-6">There are no posts for this day.</p>
                 ) : (
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 mx-8 pb-6">
-                        {posts.map((p) => (
-                            <Post key={p.id} post={p} voteable={false} />
+                        {posts.map((post) => (
+                            <Post key={post.id} post={post} voteable={false} best={bestPosts.some(best => best.id == post.id)}/>
                         ))}
                     </div>
                 )

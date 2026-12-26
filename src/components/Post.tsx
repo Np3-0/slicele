@@ -4,12 +4,13 @@ import type PostData from "../types/PostData";
 interface PostProps {
     post: PostData;
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
-    voteable?: boolean
+    voteable?: boolean;
+    best: boolean;
 }
 
-export default function Post({ post, onClick, voteable = true }: PostProps) {
+export default function Post({ post, onClick, voteable = true, best }: PostProps) {
     return (
-        <div key={post.id} className={`${voteable ? "bg-charcoal" : "bg-carbon"} rounded-lg p-4 pb-6`}>
+        <div key={post.id} className={`${voteable ? "bg-charcoal" : "bg-carbon"} ${best ? "border-amber-400 border-4" : ""} rounded-lg p-4 pb-6`}>
             <h1 className="text-paprika text-2xl m-6">{post.title}</h1>
             <img src={post.img} className="mx-auto mt-6 max-w-11/12 rounded-lg mb-6" />
             <a className="text-silver ml-6 pt-12 text-lg underline decoration-4" href={post.link} target="_blank">Check it out here!</a>

@@ -78,7 +78,15 @@ export default function Login() {
         <Background>
             <>
                 <h1 className="text-paprika climate-crisis-date text-4xl text-center pt-24">Login</h1>
-                <form className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6 flex flex-col justify-center gap-4" onSubmit={(e) => handleLogin(e)}>
+                <p 
+                    className="text-silver text-lg text-center mt-4"
+                >
+                    By continuing, you agree to our&nbsp;
+                    <a href="/terms" className="text-paprika hover:underline decoration-4 cursor-pointer" target="_blank">Terms of Service</a>
+                    &nbsp;and&nbsp;
+                    <a href="/privacy" className="text-paprika hover:underline decoration-4 cursor-pointer" target="_blank">Privacy Policy</a>
+                </p>
+                <form className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-8 rounded-lg p-6 flex flex-col justify-center gap-4" onSubmit={(e) => handleLogin(e)}>
                     <label className="text-floral text-xl" htmlFor="email">Email</label>
                     <input
                         id="email"

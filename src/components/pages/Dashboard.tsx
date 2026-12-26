@@ -11,12 +11,14 @@ import { getPosts } from "../../utils/getPosts.ts";
 import Countdown from "../Countdown.tsx";
 import Post from "../Post.tsx";
 import { updatePostVotes } from "../../utils/updatePostVotes.ts";
+import { getMostVotes } from "../../utils/getMostVotes.ts";
 
 export default function Dashboard() {
     const [user, setUser] = useState<User | null>(null);
     const [userData, setUserData] = useState<UserData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [posts, setPosts] = useState<PostData[] | null>(null);
+    const [bestPosts, setBestPosts] = useState<PostData[] | null>(null);
     const navigate = useNavigate();
 
     // auth check
@@ -73,13 +75,20 @@ export default function Dashboard() {
                 return;
             }
             setPosts(res);
+            
+            const best = await getMostVotes("posts", "votes");
+            if (best == "error" || best == "topError") {
+                alert("An error occurred.");
+                return;
+            }
+            setBestPosts(best);
         };
 
         todaysPosts();
         return () => { isCancel = true; };
     }, []);
 
-    if (isLoading || !userData) return <p className="text-2xl text-center text-paprika">Loading...</p>;
+    if (isLoading || !userData || !bestPosts) return <p className="text-2xl text-center text-paprika">Loading...</p>;
 
     return (
         <Background>
@@ -98,14 +107,19 @@ export default function Dashboard() {
                 ) : posts.length == 0 ? (
                     <p className="text-center text-floral text-xl mt-6">There are no posts for today. Why not add one?</p>
                 ) : (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4 mx-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-12 mx-12">
                     {posts.map((post) => (
-                        <Post key={post.id} post={post} onClick={ async (e) => {
-                            const res = await updatePostVotes(post, userData.user_id, e);
-                            if (res) {
-                                setPosts(posts => posts?.map(p => p.id === res.id ? res : p) ?? null)
-                            }
-                            }}
+                        <Post 
+                            key={post.id} 
+                            post={post} 
+                            onClick={ 
+                                async (e) => {
+                                    const res = await updatePostVotes(post, userData.user_id, e);
+                                    if (res) {
+                                        setPosts(posts => posts?.map(p => p.id === res.id ? res : p) ?? null)
+                                    }
+                                }}
+                            best={bestPosts?.some(best => best.id == post.id)}
                         />
                     ))}
                     </div>

@@ -26,7 +26,15 @@ export default function Rules() {
                             <li className="mb-6">No external libraries! I am <span className="text-paprika">open to changing this</span>, so email me if you want to request some exceptions.</li>
                             <li className="mb-6">Only upload your own work.</li>
                             <li className="mb-6">To upload your post, click the <span className="text-paprika">SHARE</span> button, then the <span className="text-paprika">LINK SHARING</span> tab, and change the settings to <span className="text-paprika">ANYONE CAN VIEW</span>. Copy the link that appears here.</li>
-                            
+                        </ol>
+                    </div>
+
+                    <div className="bg-charcoal max-w-full lg:max-w-1/2 mx-3 lg:mx-auto mt-12 rounded-lg p-6" id="onshape">
+                        <h1 className="text-2xl text-paprika text-center">Other Things</h1>
+                        <ol className="text-silver text-lg mt-4 ml-8 list-decimal list-inside tracking-wider">
+                            <li className="mb-6">Contact me at: <span className="text-paprika">file.np3@proton.me</span></li>
+                            <li className="mb-6">This project was created for and supported by Hack Club Phantom!</li>
+                            <li className="mb-6">If you want to take a look at my spaghetti code, check out the <a href="https://github.com/Np3-0/slicele" className="text-paprika hover:underline decoration-4" target="_blank">GITHUB!!!</a></li>
                         </ol>
                     </div>
                 <ButtonLink text="Go Home!" onClick="/"/>
