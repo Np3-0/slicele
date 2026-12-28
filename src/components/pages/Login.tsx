@@ -1,12 +1,16 @@
 import { useState, useEffect } from "react"
 import Background from "../Background"
 import { supabase } from "../../lib/supabase";
-import type { EmailOtpType, JwtPayload } from "@supabase/supabase-js";
+import { type User, type EmailOtpType, type JwtPayload } from "@supabase/supabase-js";
+import { checkUserStatus } from "../../utils/checkUserStatus";
+import { useNavigate } from "react-router";
 
 export default function Login() {
+    const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [email, setEmail] = useState("");
     const [claims, setClaims] = useState<JwtPayload | null>(null);
+    const navigate = useNavigate();
 
     const params = new URLSearchParams(window.location.search);
     const hasTokenHash = params.get("token_hash");
@@ -51,7 +55,44 @@ export default function Login() {
         })
 
         return subscription.unsubscribe();
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        const checkUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            setUser(user);
+            setIsLoading(false);
+        };
+
+        checkUser();
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            setUser(prev => (prev?.id === session?.user?.id ? prev : session?.user ?? null));
+        });
+
+        return () => subscription.unsubscribe();
+    }, []);
+
+    useEffect(() => {
+            if (!user) return;
+            let isCancel = false;
+    
+            const checkStatus = async () => {
+                const status = await checkUserStatus(user);
+                if (isCancel) return;
+    
+                if (status === "missing") {
+                    navigate("/complete-profile");
+                } else if (status === "error") {
+                    alert("An error occurred. Please try again later.");
+                } else {
+                    navigate("/dashboard")
+                }
+            };
+    
+            checkStatus();
+            return () => { isCancel = true; };
+        }, [user?.id]);
 
     const handleLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();

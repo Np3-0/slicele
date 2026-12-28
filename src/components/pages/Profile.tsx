@@ -105,6 +105,34 @@ export default function Profile() {
         }
     }
 
+    const deleteAccount = async () => {
+        const choice = prompt("Are you sure? This will delete all data relating to your account, and is irreversible. Enter 'YES' to continue.")
+        if (choice !== "YES") {
+            alert("Process Aborted");
+            return;
+        }
+
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) {
+            navigate("/");
+            return;
+        }
+
+        const res = await fetch(`${import.meta.env.API_URL}/delete_account`, {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${session.access_token}`
+            }
+        });
+
+        if (!res.ok) {
+            return alert("An error occurred.");
+        }
+
+        await supabase.auth.signOut({scope: "local"});
+        navigate("/");
+    }
+
     if (isLoading || !userData) return <p className="text-2xl text-center text-paprika">Loading...</p>;
 
     return (
@@ -154,6 +182,13 @@ export default function Profile() {
                             onClick={() => handleLogout()}
                         >
                             {isLoading ? "Loading" : "Log out"}
+                        </button>
+                        <button
+                            disabled={isLoading}
+                            className="bg-paprika text-floral px-12 py-6 rounded-lg mt-3 block text-2xl cursor-pointer hover:scale-[1.05] transition-transform"
+                            onClick={() => deleteAccount()}
+                        >
+                            Delete Account
                         </button>
                     </div>
             </>
