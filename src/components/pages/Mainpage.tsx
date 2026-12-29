@@ -20,11 +20,6 @@ export default function Mainpage() {
                     </ol>
                 </div>
 
-                <div className="text-center mt-12">
-                    <h1 className="climate-crisis-date text-paprika text-3xl text-center mt-12">Past Winners</h1>
-                    so we dont have any. 
-                </div>
-
                 <ButtonLink text="Login to get Started!" onClick="/login"/>
             </>
         </Background>

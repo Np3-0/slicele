@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import Background from "../Background"
 import { supabase } from "../../lib/supabase";
-import { type User, type EmailOtpType, type JwtPayload } from "@supabase/supabase-js";
+import { type User, type EmailOtpType } from "@supabase/supabase-js";
 import { checkUserStatus } from "../../utils/checkUserStatus";
 import { useNavigate } from "react-router";
 
@@ -89,7 +89,7 @@ export default function Login() {
 
         setIsLoading(false);
     }
-    
+
     {isVerifying && <p className="text-silver text-center mt-4">Verifying your link...</p>}
     {authErr && <p className="text-paprika text-center mt-4">{authErr}</p>}
     return (
