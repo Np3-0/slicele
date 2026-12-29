@@ -9,9 +9,10 @@ export const updateDataOnSupabase = async (table: string, uploadData: object, us
         .eq("id", userId);
     
     if (error) {
-        alert(error.message);
+        alert("An error occurred. Please try again later");
         return;
     }
+
     alert("Data updated!");
     return;
 }

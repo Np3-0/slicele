@@ -10,6 +10,7 @@ export const updatePostVotes = async (post: PostData, user_id: string, e: React.
         alert("You can't vote on your own post");
         return null;
     }
+    
     // checks to see whether user has voted already
     const hasVoted = voters.includes(user_id);
     const newVotes = hasVoted ? voters.filter(id => id !== user_id) : [...voters, user_id]; 
