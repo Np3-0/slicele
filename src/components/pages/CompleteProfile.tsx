@@ -11,6 +11,7 @@ export default function CompleteProfile() {
     const navigate = useNavigate();
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [needsProfile, setNeedsProfile] = useState(false);
     const [formData, setFormData] = useState({
         email: "",
         user_id: "",
@@ -37,30 +38,35 @@ export default function CompleteProfile() {
     }, []);
 
     useEffect(() => {
-        if (!user) return;
+        if (isLoading) return;
+        if (!user) {
+            navigate("/login");
+            return;
+        };
         let isCancel = false;
 
         const checkStatus = async () => {
             const status = await checkUserStatus(user);
             if (isCancel) return;
-
-            if (typeof(status) == "object") {
-                navigate("/dashboard");
+            
+            if (status === "missing") {
+                setFormData((data) => ({
+                    ...data,
+                    email: user.email ?? "",
+                    user_id: user.id,
+                }));
+                setNeedsProfile(true);
             } else if (status === "error") {
                 alert("An error occurred. Please try again later.");
+            } else {
+                navigate("/dashboard");
             }
         };
 
         checkStatus();
 
-        setFormData((data) => ({
-            ...data,
-            email: user.email ?? "",
-            user_id: user.id,
-        }));
-
         return () => { isCancel = true; };
-    }, [user?.id, navigate]);
+    }, [user?.id, navigate, isLoading]);
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -88,7 +94,7 @@ export default function CompleteProfile() {
         console.log(formData)
     }
 
-    if (isLoading) return <p className="text-2xl text-center text-paprika">Loading...</p>;
+    if (isLoading || !needsProfile) return <p className="text-2xl text-center text-paprika">Loading...</p>;
     return (
         <Background>
             <>

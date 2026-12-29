@@ -60,7 +60,7 @@ export default function Archive() {
     useEffect(() => {
         const today = new Date().toISOString().slice(0, 10);
         const weekAgoDate = new Date(today);
-        weekAgoDate.setUTCDate(weekAgoDate.getUTCDate() - 7);
+        weekAgoDate.setUTCDate(weekAgoDate.getUTCDate() - 6);
         const weekAgo = weekAgoDate.toISOString().slice(0, 10);
         
         setDateRange(getDateRange(weekAgo, today));

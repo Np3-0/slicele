@@ -2,9 +2,9 @@ import { useState } from "react";
 import ChevronUpSVG from "../assets/ChevronUpSVG";
 import ChevronDownSVG from "../assets/ChevronDownSVG";
 import type PostData from "../types/PostData";
-import { getPosts } from "../utils/getPosts";
 import { getMostVotes } from "../utils/getMostVotes";
 import Post from "./Post";
+import { getDataFromSupabase } from "../utils/getDataFromSupabase";
 
 interface ArchiveBlockProps {
     date: string;
@@ -20,7 +20,7 @@ export default function ArchiveBlock({ date }: ArchiveBlockProps) {
 
         if (isOpen || posts) return; // dont call the db when not needed.
 
-        const res = await getPosts(date);
+        const res = await getDataFromSupabase("posts", "day", date, false);
         if (res === "error") {
             setIsOpen(false);
             alert("An error occurred. Please try again later.");

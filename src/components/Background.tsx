@@ -5,7 +5,7 @@ interface BackgroundProps {
 
 export default function Background({ children, className = "" } : BackgroundProps) {
     return(
-        <section className={`bg-carbon min-h-screen tracking-wide ${className}`}>
+        <section className={`bg-carbon min-h-screen tracking-wide pb-12 ${className}`}>
             {children}
         </section>
     );
