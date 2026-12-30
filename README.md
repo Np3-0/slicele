@@ -31,7 +31,7 @@ Additionally, the backend is responsible for running the daily task of removing 
 
 
 ### Running Locally
-**Disclaimer: This is a lot of work. If you do not feel like it, just go to [slicele.dev](slicele.dev) and try it out!**
+**Disclaimer: This is a lot of work. If you do not feel like it, just go to [the website](slicele.dev) and try it out!**
 1. Clone this repo and the [backend!](https://github.com/Np3-0/slicele-backend) **Due to some issues with the packages behind the backend, it is recommended to have it on your main (C on windows) drive.**
 2. Navigate to the frontend and then run `npm i` to install all of the packages for it. 
 3. Navigate to the backend and run `uv sync` to install its packages. 
@@ -45,7 +45,7 @@ Additionally, the backend is responsible for running the daily task of removing 
 ```
 5. Create a supabase project! You need to have **Database**, **Authentication**, and **Storage** set up. For authentication, make sure the Site URL under URL Configuration is correct! 
 6. Create 3 tables in the database (posts, users, and prompts) and 2 folders in storage (cad-photos and profile_photos). **Please follow the format in PostData, userData, and PromptData for the table columns.**
-7. Get 32 randomly generated profile pictures (named 1.png, 2.png, etc) to put in the profile_photos folder. I got mine [here]([https://identicons.io/]).
+7. Get 32 randomly generated profile pictures (named 1.png, 2.png, etc) to put in the profile_photos folder. I got mine [here](https://identicons.io/).
 8. Now, create the RLS policies for each table. For posts, authenticated users should be able to votes on other's posts, delete their own posts, upload data, and read all data. For the column privileges (for posts only), voters and votes should be the only ones that can be updated. For users, users can create their own rows, insert their own data if their user_id matches, and only view their data. For prompts, read access is for all users. You can also find the prompts in this github repo!
 9. For cad-photos, set the file type to image/*, and the RLS policy for only authenticated users to upload.
 10. Get the env values. You can get your publishable and secret key in the API keys menu of supabase, while you can get the url by clicking the connect button. The storage url is the regular url with `/storage/v1/object/public/` added to it. Lastly, your API URL is whatever it is running locally on!
